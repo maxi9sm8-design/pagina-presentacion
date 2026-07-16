@@ -1,0 +1,229 @@
+:root {
+    --bg-main: #0b0f19;
+    --bg-navbar: rgba(11, 15, 25, 0.8);
+    --card-bg: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+    --gradient-text: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+}
+
+/* ☀️ Variables modo claro */
+body.light-mode {
+    --bg-main: #f1f5f9;           
+    --bg-navbar: rgba(241, 245, 249, 0.8);
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --gradient-text: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+/* reseteo inicial*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.6;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* almacenador global */
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* barra de navegacion (nvar)*/
+.navbar {
+    position: fixed;   
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-navbar);
+    z-index: 1000;              
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background-color 0.4s ease;
+}
+
+.nav-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.nav-menu a {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: var(--accent); 
+}
+
+/* Botón de cambiar tema */
+.btn-tema {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+.btn-tema:hover {
+    transform: scale(1.1); 
+}
+
+/* inicio*/
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 20px 20px 20px; 
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+}
+
+/* degradado para titulo principal*/
+.text-gradient {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+/* Botones */
+.hero-buttons a {
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primario {
+    background-color: var(--accent);
+    color: #ffffff !important;
+}
+
+.btn-primario:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+/* estructura de las paginas para evitar desorden*/
+.seccion-pagina-independiente {
+    padding: 140px 0 60px 0; 
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+}
+
+/* sobre mi*/
+.grid-dos-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 40px;
+    align-items: start;
+}
+
+.sobre-texto p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+.sobre-skills h3 {
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.skills-tags {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 10px;
+}
+
+.skills-tags span {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* proyectos*/
+.section-proyectos {
+    background-color: rgba(0, 0, 0, 0.15);
+}
+
+.contenedor-frase-gigante {
+    text-align: center;
+    width: 100%; 
+}
+
+.frase-casino {
+    font-size: 4.5rem; 
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    color: var(--accent); /* Color fuerte*/
+    transition: transform 0.3s ease;
+}
+
+.frase-casino:hover {
+    transform: scale(1.03);
+}
+
+/* para celulares*/
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .grid-dos-columnas {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .frase-casino {
+        font-size: 2.5rem; /* Ajuste para que no se corte*/
+    }
+}
